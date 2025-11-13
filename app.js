@@ -107,10 +107,10 @@ let veryOldInventors = [];
 
 // Complete the exercise in the space below:
 
-inventors.filter((inventor)=>{
-  if(inventor.year >= 1500 && inventor.year<=1599){
-    veryOldInventors.push(inventor);
-  }
+veryOldInventors = inventors.filter((inventor)=>{
+
+  return (inventor.year >= 1500 && inventor.year<=1599);
+
 })
 
 // Check your work:
@@ -140,8 +140,10 @@ Hint: Return a new object literal from the callback that looks like:
 let inventorNames = [];
 
 // Complete the exercise in the space below:
-inventors.map((inventor)=>{
-  return inventorNames.push({first:inventor.first, last:inventor.last});
+inventorNames = inventors.map((inventor)=>{
+
+  return ({first:inventor.first, last:inventor.last});
+
 })
 
 
@@ -176,7 +178,9 @@ let sortedByBirthYear = [];
 // Complete the exercise in the space below:
 
 sortedByBirthYear = inventors.sort(function (inventorA,inventorB){
+
   return inventorA.year - inventorB.year;
+
 })
 
 
@@ -213,7 +217,9 @@ from an array of inventor objects
 
 let inventorNamedAda = {};
 inventorNamedAda = inventors.find((inventor) =>{
+  
   return inventor.first === "Ada";
+
 })
 
 // Complete the exercise in the space below:
@@ -245,8 +251,9 @@ let firstLast = [];
 // Complete the exercise in the space below:
 
 firstLast = people.map((person) => {
-  let newformat = person.split(",")
-  return `${newformat[1]} ${newformat[0]}`
+  
+  let newformat = person.split(",");
+  return `${newformat[1]} ${newformat[0]}`;
   
 })
 
@@ -317,7 +324,7 @@ isAdultPresent = devs.some((dev) => {
   // console.log(age);
   return age >= 18;
 
-})
+});
 
 // Check your work:
 // console.log('Exercise 6 my result: ', isAdultPresent);
@@ -345,7 +352,8 @@ isEveryone19OrOlder = devs.every((dev)=>{
   let age = 2025 - dev.year
   // console.log(age);
   return age >= 19;
-})
+
+});
 
 // Check your work:
 // console.log('Exercise 7 my result: ', isEveryone19OrOlder);
@@ -366,8 +374,10 @@ let commentById = {};
 // Complete the exercise in the space below:
 
 commentById = comments.find((comment)=>{
+
   return comment.id === 823423;
-})
+
+});
 
 // Check your work:
 // console.log('Exercise 8 my result: ', commentById);
@@ -387,8 +397,10 @@ let idx = null;
 
 // Complete the exercise in the space below:
 idx = comments.findIndex((comment)=>{
+
   return comment.id === 123523;
-})
+
+});
 
 // Check your work:
 // console.log('Exercise 9 my result: ', idx);
@@ -425,7 +437,7 @@ totalYearsLived = inventors.reduce((accYears,inventor) => {
 
   return accYears += (inventor.passed - inventor.year);
 
-},0)
+},0);
 
 // Check your work:
 // console.log('Level Up 1 my result: ', totalYearsLived);
@@ -457,14 +469,15 @@ let travelMethodCounts = {};
 
 // Complete the exercise in the space below:
 
-travelMethods.reduce((acc,travelMethod)=>{
-  if(travelMethodCounts[travelMethod]){
-    travelMethodCounts[travelMethod] += 1;
+travelMethodCounts = travelMethods.reduce((accTravelMethod,travelMethod) => {
+
+  if(accTravelMethod[travelMethod]){
+    accTravelMethod[travelMethod] += 1;
   }else{
-    travelMethodCounts[travelMethod] = 1
+    accTravelMethod[travelMethod] = 1;
   }
-  return acc
-},0)
+  return accTravelMethod;
+}, {});
 
 
 // Check your work:
